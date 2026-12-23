@@ -11,6 +11,6 @@ jobs:
         with:
              node-version: 26
       - name: installing dependencies
-        run: npm install
+        run: npm ci
       - name: testing code
         run: npm test
