@@ -14,7 +14,8 @@ jobs:
         run: npm ci
       - name: testing code
         run: npm test
-    deploy:
+  
+  deploy:
       runs-on: ubuntu-latest
       steps:
         - name: getting code
