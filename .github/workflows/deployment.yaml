@@ -1,0 +1,32 @@
+name: Deploy react Project
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: getting code
+        uses: actions/checkout@v7
+      - name: installing nodeJS
+        uses: actions/setup-node@v7
+        with:
+             node-version: 26
+      - name: installing dependencies
+        run: npm ci
+      - name: testing code
+        run: npm test
+    
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - name: getting code
+          uses: actions/checkout@v7
+        - name: installing nodeJS
+          uses: actions/setup-node@v7
+          with:
+               node-version: 26
+        - name: installing dependencies
+          run: npm ci
+        - name: building code
+          run: npm run build
+        - name: Deploying code
+          run: echo "App Depolying..."
